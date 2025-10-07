@@ -1,4 +1,5 @@
 {
   "name": "Movil",
-  "displayName": "Movil"
+  "displayName": "Movil",
+  "scheme": "movil"
 }
