@@ -9,10 +9,11 @@ import type { LoginPayload } from "../../types/auth";
 interface LoginFormProps {
     onGoToRegistro: () => void;
     onRecoverPassword: () => void;
+    onLoginSuccess: () => void;
 }
 
 // 2. APLICAMOS LA INTERFAZ Y RECIBIMOS AMBAS PROPS
-const LoginForm: React.FC<LoginFormProps> = ({ onGoToRegistro, onRecoverPassword }) => {
+const LoginForm: React.FC<LoginFormProps> = ({ onGoToRegistro, onRecoverPassword, onLoginSuccess }) => {
     const [dni, setDni] = useState("");
     const [password, setPassword] = useState("");
     const [errores, setErrores] = useState<RegistroErrores>({});
@@ -29,6 +30,12 @@ const LoginForm: React.FC<LoginFormProps> = ({ onGoToRegistro, onRecoverPassword
         if (!validar()) {
             return;
         }
+        // For testing, directly navigate to Dashboard
+        console.log("Login successful");
+        Alert.alert("Éxito", "Inicio de sesión exitoso");
+        // Navigate to Dashboard
+        onLoginSuccess();
+        /*
         try {
             const loginData: LoginPayload = {
                 dni: parseInt(dni),
@@ -37,12 +44,14 @@ const LoginForm: React.FC<LoginFormProps> = ({ onGoToRegistro, onRecoverPassword
             await loginUser(loginData);
             console.log("Login successful");
             Alert.alert("Éxito", "Inicio de sesión exitoso");
-            // Navigate to next screen or handle success
+            // Navigate to Dashboard
+            onLoginSuccess();
         } catch (error: any) {
             console.error("Login error:", error);
             const message = error.response?.data?.message || "Error al iniciar sesión";
             Alert.alert("Error", message);
         }
+        */
     };
 
     return (

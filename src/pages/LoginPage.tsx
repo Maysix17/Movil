@@ -21,6 +21,10 @@ const LoginPage = () => {
         navigation.navigate('RecuperarContraseña');
     };
 
+    const goToDashboard = () => {
+        navigation.navigate('Dashboard');
+    };
+
     return (
         <SafeAreaView style={styles.safeArea}>
             <ScrollView contentContainerStyle={styles.scrollViewContent}>
@@ -36,6 +40,7 @@ const LoginPage = () => {
                     <LoginForm
                         onGoToRegistro={goToRegistro}
                         onRecoverPassword={goToRecuperar}
+                        onLoginSuccess={goToDashboard}
                     />
 
                 </View>

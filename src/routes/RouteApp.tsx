@@ -8,6 +8,11 @@ import RegistroPage from '../pages/RegistroPage';
 import LoginPage from '../pages/LoginPage';
 import RecuperarPage from '../pages/RecuperarPage';
 import CambioContraPage from '../pages/CambioContraPage';
+import ActividadesPage from '../pages/ActividadesPage';
+import DashboardPage from '../pages/DashboardPage';
+import CultivosPage from '../pages/CultivosPage';
+import InventarioPage from '../pages/InventarioPage';
+import IOTPage from '../pages/IOTPage';
 // Si no tienes LoginPage aún, crea un archivo placeholder simple.
 
 // Crea tu navegador Stack
@@ -45,8 +50,23 @@ export default function App() {
         {/* Ruta para la pantalla de Recuperar Contraseña */}
         <Stack.Screen name="RecuperarContraseña" component={RecuperarPage} />
 
+        {/* Ruta para el Dashboard */}
+        <Stack.Screen name="Dashboard" component={DashboardPage} />
+
+        {/* Ruta para Cultivos */}
+        <Stack.Screen name="Cultivos" component={CultivosPage} />
+
+        {/* Ruta para Inventario */}
+        <Stack.Screen name="Inventario" component={InventarioPage} />
+
+        {/* Ruta para IOT */}
+        <Stack.Screen name="IOT" component={IOTPage} />
+
         {/* Ruta para la pantalla de Cambiar Contraseña */}
         <Stack.Screen name="CambioContraseña" component={CambioContraPage} />
+
+        {/* Ruta para la pantalla de Actividades */}
+        <Stack.Screen name="Actividades" component={ActividadesPage} />
 
         {/* Agrega más rutas aquí */}
         

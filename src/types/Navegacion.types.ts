@@ -4,9 +4,16 @@ export type RootStackParamList = {
     Login: undefined;
     Registro: undefined;
     RecuperarContraseña: undefined;
+    Dashboard: undefined;
+    Cultivos: undefined;
+    Inventario: undefined;
+    IOT: undefined;
 
     // Ruta para cambiar contraseña con token
     CambioContraseña: { token: string };
+
+    // Ruta para gestión de actividades
+    Actividades: undefined;
 
     // Ejemplo de una ruta que requiere un parámetro:
     PerfilUsuario: { userId: string };
